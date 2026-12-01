@@ -55,9 +55,8 @@ public class IamMusicPlayer {
 
   private static void checkAndResetConfig() {
     if (
-      CONFIG.configVersion == null ||
-      CONFIG.configVersion.isEmpty() ||
-      !CONFIG.configVersion.equals(CONFIG_VERSION)
+            CONFIG.configVersion == null ||
+                    !CONFIG.configVersion.equals(CONFIG_VERSION)
     ) {
       LOGGER.info(
         "First launch of IamMusicPlayer Renewed fork detected or config version mismatch. Resetting config to defaults..."

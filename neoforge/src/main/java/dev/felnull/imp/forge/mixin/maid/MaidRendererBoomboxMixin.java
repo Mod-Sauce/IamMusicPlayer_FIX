@@ -19,7 +19,10 @@ public class MaidRendererBoomboxMixin {
     public void renderBoombox(PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn, Mob mob, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci){
         if (MaidBoomboxRenderer.renderBoombox(poseStack, bufferIn, packedLightIn, mob, partialTicks,
                 p -> ((LayerMaidBipedHead)(Object)this).getParentModel().getHead().translateAndRotate(p),
-                p -> p.scale(0.8F, -0.8F, -0.8F)))
+                p -> {
+                    assert p != null;
+                    p.scale(0.8F, -0.8F, -0.8F);
+                }))
             ci.cancel();
     }
 }

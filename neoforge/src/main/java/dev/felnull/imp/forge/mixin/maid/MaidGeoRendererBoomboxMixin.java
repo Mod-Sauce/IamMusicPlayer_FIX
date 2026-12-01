@@ -19,8 +19,14 @@ public class MaidGeoRendererBoomboxMixin {
     @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Mob;FFFFFF)V", at = @At(value = "HEAD"), cancellable = true)
     public void renderBoombox(PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn, Mob mob, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci){
         if (MaidBoomboxRenderer.renderBoombox(poseStack, bufferIn, packedLightIn, mob, partialTicks,
-                p -> RenderUtils.prepMatrixForLocator(p, ((GeckoLayerMaidBipedHead)(Object)this).getGeoEntity(mob).getGeoModel().headBones()),
-                p -> p.scale(-0.8F, 0.8F, -0.8F)))
+                p -> {
+                    assert p != null;
+                    RenderUtils.prepMatrixForLocator(p, ((GeckoLayerMaidBipedHead)(Object)this).getGeoEntity(mob).getGeoModel().headBones());
+                },
+                p -> {
+                    assert p != null;
+                    p.scale(-0.8F, 0.8F, -0.8F);
+                }))
             ci.cancel();
     }
 }

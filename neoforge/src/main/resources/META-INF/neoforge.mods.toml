@@ -60,3 +60,10 @@ mandatory = true
 versionRange = "[3.7.1,)"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.iammusicplayer]]
+modId = "kotlinforforge"
+mandatory = true
+versionRange = "[5.13.0,)"
+ordering = "NONE"
+side = "BOTH"
